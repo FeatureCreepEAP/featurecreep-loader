@@ -1,4 +1,4 @@
-# FeatureCreep v12 tests
+# FeatureCreep v12.4 tests
 
 Each project now uses JUnit 5 and Maven Surefire.
 
