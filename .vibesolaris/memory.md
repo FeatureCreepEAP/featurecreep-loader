@@ -1,3 +1,5 @@
 # Project memory
 
 - Releases are published by `.github/workflows/release.yml` on numeric `v` tags matching `pom.xml`; the build and publishing jobs have separate permissions. Maven Central deployment and signing are no longer configured. Use JDK 25 and `mvn clean verify` to check the release build locally.
+- Sibling repos `fpmbuild-java`, `fcdependencies`, and `featurecreep-api` use the same tag-triggered GitHub Releases scheme. FCDependencies keeps its Gradle and Maven versions in sync, installs core into Maven Local to build its Maven plugin, and ships the Gradle plugin marker POM. GitHub Release assets are downloads, not a Maven repository; downstream resolution of newer versions requires a separate installation or repository.
+- Release workflows in the loader, companion repos, and main `featurecreep` also support manual dispatch. Run the workflow from the default branch after the workflow change is pushed, and supply an existing numeric tag as input. The build checks out that tag and publishes to it without moving it. Publish missing companion releases before dispatching the main FeatureCreep release.
