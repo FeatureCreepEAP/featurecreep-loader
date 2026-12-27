@@ -3,9 +3,8 @@
 FeatureCreep is a JBoss Modules based mod loader. The current implementation is
 `FCLoaderBasicR9`; the legacy Flatloader path has been removed.
 
-The loader is built for Java 11+ and the R9 class-loading path is designed to run
-on newer JDKs (including Java 25) without reflective access to JBoss Modules
-internals. Normal mods can see the game, FeatureCreep API, and other public mods
+The loader currently builds and targets Java 25. The R9 class-loading path
+does not require reflective access to JBoss Modules internals. Normal mods can see the game, FeatureCreep API, and other public mods
 by default, while nested dependencies are private unless explicitly exported.
 
 Transformer, Java-agent/premain, Mixin metadata, and game-provider integration
@@ -37,3 +36,16 @@ ESR point releases, such as 12.4, backport bug fixes from `nightly`. They genera
 `nightly` is the development branch for new features and fixes. Major versions between ESRs, including 13, are nightly releases. Target new features at `nightly` and identify fixes suitable for backporting to `main`.
 
 See [BRANCHES.md](BRANCHES.md).
+
+## Publishing a GitHub release
+
+Release downloads are available on [GitHub Releases](https://github.com/FeatureCreepEAP/featurecreep-loader/releases), not published to Maven Central by this project. Each release includes the loader JAR, sources JAR, Javadoc JAR, and POM. The loader JAR does not bundle JBoss Modules; the POM declares that dependency.
+
+To release, commit the desired `<version>` in `pom.xml` on the appropriate branch and push a matching `v`-prefixed numeric tag. For example, for version `12.4`:
+
+```sh
+git tag -a v12.4 -m "Release 12.4"
+git push origin refs/tags/v12.4
+```
+
+GitHub Actions checks that the tag matches the POM version, builds and tests with JDK 25, and publishes the artifacts to a GitHub release with generated notes. No Maven Central credentials or GPG keys are required.
